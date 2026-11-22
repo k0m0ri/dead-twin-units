@@ -1,0 +1,44 @@
+{
+  "name": "billing-api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/billing.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "jest"
+  },
+  "dependencies": {
+    "orders-api": "file:../orders-api"
+  },
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/node": "20.19.43",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "typescript": "6.0.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "moduleNameMapper": {
+      "^orders-api$": "<rootDir>/node_modules/orders-api/src/orders.ts",
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "transform": {
+      "^.+\\.ts$": [
+        "ts-jest",
+        {
+          "tsconfig": {
+            "module": "commonjs",
+            "moduleResolution": "node10",
+            "ignoreDeprecations": "6.0"
+          }
+        }
+      ]
+    }
+  }
+}
